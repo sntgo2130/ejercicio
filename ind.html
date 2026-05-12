@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios Estadística</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            padding:30px;
+            color:#222;
+        }
+
+        .container{
+            max-width:900px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align:center;
+            color:#003366;
+        }
+
+        h2{
+            color:#0055aa;
+            margin-top:40px;
+        }
+
+        .resultado{
+            background:#eef6ff;
+            padding:15px;
+            border-left:5px solid #0077cc;
+            margin-top:15px;
+        }
+
+        code{
+            background:#eee;
+            padding:2px 5px;
+            border-radius:4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Distribuciones Muestrales e Intervalos</h1>
+
+    <!-- PUNTO 2 -->
+    <h2>Punto 2</h2>
+
+    <p>
+        Un laboratorio farmacéutico desea comprobar si una nueva pastilla
+        reduce significativamente el tiempo de reacción de conductores.
+    </p>
+
+    <ul>
+        <li>Media poblacional: <code>μ₀ = 850 ms</code></li>
+        <li>Tamaño de muestra: <code>n = 18</code></li>
+        <li>Nivel de significancia: <code>α = 0.05</code></li>
+        <li>La desviación estándar poblacional NO es conocida.</li>
+    </ul>
+
+    <p>
+        Como σ es desconocida y la muestra es pequeña,
+        se utiliza una prueba <strong>t de Student</strong>.
+    </p>
+
+    <p>
+        Hipótesis:
+    </p>
+
+    <ul>
+        <li><strong>H₀:</strong> μ = 850</li>
+        <li><strong>H₁:</strong> μ &lt; 850</li>
+    </ul>
+
+    <p>
+        Grados de libertad:
+    </p>
+
+    <p>
+        <code>v = n - 1 = 18 - 1 = 17</code>
+    </p>
+
+    <p>
+        Según la tabla t-student:
+    </p>
+
+    <p>
+        <code>t crítico = -1.740</code>
+    </p>
+
+    <div class="resultado">
+        <strong>Conclusión:</strong><br><br>
+
+        Si el valor calculado de t es menor que -1.740,
+        se rechaza H₀ y se concluye que la pastilla sí reduce
+        significativamente el tiempo de reacción.<br><br>
+
+        En caso contrario, no existe evidencia suficiente
+        para afirmar que la pastilla funciona.
+    </div>
+
+
+
+    <!-- PUNTO 3 -->
+    <h2>Punto 3</h2>
+
+    <p>
+        Una fintech quiere estimar la proporción de clientes
+        que pagan cumplidamente sus microcréditos.
+    </p>
+
+    <ul>
+        <li>Tamaño de muestra: <code>n = 400</code></li>
+        <li>Clientes cumplidos: <code>x = 312</code></li>
+        <li>Nivel de confianza: <code>95%</code></li>
+    </ul>
+
+    <h3>Paso 1: Calcular proporción muestral</h3>
+
+    <p>
+        <code>p̂ = x / n</code>
+    </p>
+
+    <p>
+        <code>p̂ = 312 / 400 = 0.78</code>
+    </p>
+
+    <h3>Paso 2: Valor crítico Z</h3>
+
+    <p>
+        Para un 95% de confianza:
+    </p>
+
+    <p>
+        <code>Z = 1.96</code>
+    </p>
+
+    <h3>Paso 3: Error estándar</h3>
+
+    <p>
+        <code>
+        EE = √[(p̂(1-p̂))/n]
+        </code>
+    </p>
+
+    <p>
+        <code>
+        EE = √[(0.78 × 0.22)/400]
+        </code>
+    </p>
+
+    <p>
+        <code>
+        EE = √(0.000429)
+        </code>
+    </p>
+
+    <p>
+        <code>
+        EE ≈ 0.0207
+        </code>
+    </p>
+
+    <h3>Paso 4: Margen de error</h3>
+
+    <p>
+        <code>
+        ME = Z × EE
+        </code>
+    </p>
+
+    <p>
+        <code>
+        ME = 1.96 × 0.0207
+        </code>
+    </p>
+
+    <p>
+        <code>
+        ME ≈ 0.0406
+        </code>
+    </p>
+
+    <h3>Paso 5: Intervalo de confianza</h3>
+
+    <p>
+        <code>
+        IC = p̂ ± ME
+        </code>
+    </p>
+
+    <p>
+        <code>
+        IC = 0.78 ± 0.0406
+        </code>
+    </p>
+
+    <div class="resultado">
+        <strong>Resultado Final:</strong><br><br>
+
+        Intervalo de confianza del 95%:
+        <br><br>
+
+        <strong>(0.7394 , 0.8206)</strong>
+        <br><br>
+
+        Esto significa que la verdadera proporción de clientes
+        cumplidos está entre <strong>73.94%</strong> y
+        <strong>82.06%</strong>.
+    </div>
+
+</div>
+
+</body>
+</html>
